@@ -13,6 +13,7 @@
   <nav aria-label="Main">
     <button data-go="home" aria-current="page">Home</button>
     <button data-go="about">About Us</button>
+    <button data-go="gallery">Gallery</button>
     <button data-go="contact">Contact Us</button>
     <button data-go="docs">Documents &amp; Credentials</button>
   </nav>
@@ -27,6 +28,7 @@
       <p>Rahmah City Real Estate builds houses and sells them with genuine documents, clear communication and fair prices, so your family can move in with confidence.</p>
       <div class="row">
         <button class="btn" data-go="contact">Contact us</button>
+        <button class="btn ghost" data-go="gallery">See our homes</button>
         <button class="btn ghost" data-go="docs">View our credentials</button>
       </div>
     </div>
@@ -65,6 +67,19 @@
     </div>
   </section>
 
+  <section id="gallery">
+    <div class="pad wide">
+      <h2>Gallery</h2>
+      <p class="lead">A look at the houses we have built. Tap any photo to view it larger.</p>
+      <div class="gallery" id="galGrid"></div>
+      <div id="galVideo" class="vid" hidden>
+        <h2 class="gap">Video tour</h2>
+        <video id="galVid" controls playsinline preload="metadata"></video>
+      </div>
+      <div class="row cta-row"><button class="btn" data-go="contact">Interested? Contact us</button></div>
+    </div>
+  </section>
+
   <section id="contact">
     <div class="pad">
       <h2>Contact Us</h2>
@@ -78,7 +93,7 @@
         </div>
         <div class="card">
           <h3>Our office</h3>
-          <p>Phone: +233 XX XXX XXXX<br>Email: info@rahmahcity.com<br>Address: Your office address, Ghana<br>Hours: Mon–Sat, 8am–5pm</p>
+          <p>WhatsApp number: 0596479292<br>Email: info@rahmahcity.com<br>Address: Your office address, Ghana<br>Hours: Mon–Sat, 8am–5pm</p>
         </div>
       </div>
     </div>
@@ -94,6 +109,14 @@
 
   <footer>&copy; <span id="yr"></span> Rahmah City Real Estate. All rights reserved.</footer>
 </main>
+
+<div class="lb" id="lb" hidden role="dialog" aria-modal="true" aria-label="Photo viewer">
+  <button class="lb-x" id="lbX" aria-label="Close">&times;</button>
+  <button class="lb-n lb-prev" id="lbPrev" aria-label="Previous photo">&#8249;</button>
+  <img id="lbImg" alt="">
+  <button class="lb-n lb-next" id="lbNext" aria-label="Next photo">&#8250;</button>
+  <div class="lb-c" id="lbC"></div>
+</div>
 
 <script src="script.js"></script>
 </body>
