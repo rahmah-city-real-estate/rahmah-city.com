@@ -9,8 +9,7 @@ var EMAIL="Rahmahcityrealestateagency66@gmail.com";
 var DOCS=[
   {title:"Document 1", desc:"Tap to view full size.", image:"1"},
   {title:"Document 2", desc:"Tap to view full size.", image:"2"},
-   {title:"Document 1", desc:"Tap to view full size.", image:"1"},
-  {title:"Document 2", desc:"Tap to view full size.", image:"2"}
+  
 ];
 
 /* Gallery photos. Put them in the "images" folder next to index.html.
