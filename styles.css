@@ -76,6 +76,14 @@ h2.gap{margin-top:52px}
 .doc a{display:inline-block;margin-top:8px;color:var(--green);font-weight:600;font-size:14px;text-decoration:none}
 .doc a:hover{text-decoration:underline}
 
+
+.docimg{padding:0;overflow:hidden}
+.doc-pic{all:unset;cursor:zoom-in;display:block;width:100%;aspect-ratio:4/3;background:var(--tint);border-bottom:1px solid var(--line)}
+.doc-pic:focus-visible{outline:3px solid var(--gold);outline-offset:-3px}
+.doc-pic img{width:100%;height:100%;object-fit:contain;display:block;transition:transform .3s}
+.doc-pic:hover img{transform:scale(1.03)}
+.doc-text{padding:18px 22px 22px}
+
 /* Form and buttons */
 label{display:block;font-weight:600;font-size:14px;margin:0 0 6px}
 input,textarea{width:100%;padding:12px;border:1px solid var(--line);border-radius:10px;font:15px system-ui,sans-serif;margin-bottom:14px;background:#fffdf8;color:var(--ink)}

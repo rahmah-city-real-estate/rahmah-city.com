@@ -1,20 +1,20 @@
 /* ===== EDIT THIS PART ===== */
 var PHONE="233596479292";   // WhatsApp number: digits only, with country code
-var EMAIL="info@rahmahcity.com";
+var EMAIL="Rahmahcityrealestateagency66@gmail.com";
 
-/* Documents shown on the website.
-   file: the document inside the "documents" folder, e.g. "documents/registration.pdf"
-   Leave file as "" until you have the document. */
+/* Documents & Credentials shown on the website.
+   image: the file name inside the "images" folder, WITHOUT the extension (.jpg, .jpeg, .png, .webp are found automatically).
+   Change title and desc to say what each document is. Add more lines for more documents.
+   (If you have a PDF instead, use  file:"documents/name.pdf"  and leave out image.) */
 var DOCS=[
-  {title:"Business Registration", desc:"Certificate from the Registrar General's Department.", file:""},
-  {title:"Operating Licence",     desc:"Our licence to build and sell property.",               file:""},
-  {title:"Building Permit",       desc:"Approval from the local assembly.",                     file:""},
-  {title:"Land Title Sample",     desc:"An example of the land documents you receive.",         file:""}
+  {title:"Document 1", desc:"Tap to view full size.", image:"1"},
+  {title:"Document 2", desc:"Tap to view full size.", image:"2"},
+   {title:"Document 1", desc:"Tap to view full size.", image:"1"},
+  {title:"Document 2", desc:"Tap to view full size.", image:"2"}
 ];
 
 /* Gallery photos. Put them in the "images" folder next to index.html.
-   The names below are the file names WITHOUT the extension (.jpg, .jpeg, .png and .webp are found automatically).
-   Photos 1 and 2 are left out because they look like documents. Add "1" or "2" here if you want them in the gallery. */
+   The names are the file names WITHOUT the extension. */
 var GALLERY_FOLDER="images/";
 var GALLERY=["3","4","5","6","7","8","9","10","11","12","13","14","15","16","17","18","19","20","21"];
 
@@ -23,6 +23,20 @@ var GALLERY=["3","4","5","6","7","8","9","10","11","12","13","14","15","16","17"
 var VIDEO="images/video.mp4";
 /* ===== END OF EDIT PART ===== */
 
+
+var EXTS=[".jpg",".jpeg",".png",".webp",".JPG",".JPEG",".PNG"];
+
+/* Load an image whose extension is unknown: tries each one in turn */
+function loadImg(img,base,item,onGone){
+  var t=0;
+  img.addEventListener("load",function(){item.src=img.src});
+  img.addEventListener("error",function(){
+    t++;
+    if(t<EXTS.length){img.src=base+EXTS[t]}
+    else{item.src="";if(onGone)onGone()}
+  });
+  img.src=base+EXTS[0];
+}
 
 /* 1) Navigation: every button with data-go switches the section */
 (function(){
@@ -46,78 +60,25 @@ var VIDEO="images/video.mp4";
   if(ids.indexOf(h)>-1)show(h);
 })();
 
-/* 2) Documents */
+/* 2) Photo viewer (used by the gallery and the documents) */
+var openView;
 (function(){
-  var grid=document.getElementById("docGrid");
-  DOCS.forEach(function(x){
-    var c=document.createElement("div");c.className="card doc";
-    var ic=document.createElement("div");ic.className="ic";ic.textContent="PDF";
-    var b=document.createElement("div"),h=document.createElement("h3"),p=document.createElement("p");
-    h.textContent=x.title;p.textContent=x.desc;b.appendChild(h);b.appendChild(p);
-    if(x.file){
-      var a=document.createElement("a");a.href=x.file;a.target="_blank";a.rel="noopener";a.textContent="View document";b.appendChild(a);
-    }
-    c.appendChild(ic);c.appendChild(b);grid.appendChild(c);
-  });
-})();
-
-/* 3) Contact: WhatsApp and email */
-(function(){
-  function msg(){return "Hello Rahmah City Real Estate, my name is "+document.getElementById("n").value+" ("+document.getElementById("p").value+"). "+document.getElementById("m").value}
-  document.getElementById("waSide").href="https://wa.me/"+PHONE;
-  document.getElementById("wa").addEventListener("click",function(){window.open("https://wa.me/"+PHONE+"?text="+encodeURIComponent(msg()),"_blank")});
-  document.getElementById("em").addEventListener("click",function(){window.open("mailto:"+EMAIL+"?subject="+encodeURIComponent("Enquiry")+"&body="+encodeURIComponent(msg()))});
-  document.getElementById("yr").textContent=new Date().getFullYear();
-})();
-
-/* 4) Gallery and photo viewer */
-(function(){
-  var grid=document.getElementById("galGrid");
-  var EXTS=[".jpg",".jpeg",".png",".webp",".JPG",".JPEG",".PNG"];
-  var items=[];
-  var cur=-1;
-
-  GALLERY.forEach(function(name,idx){
-    var btn=document.createElement("button");
-    btn.className="gal-item";btn.type="button";
-    btn.setAttribute("aria-label","Open photo "+(idx+1));
-    var img=document.createElement("img");
-    img.loading="lazy";img.alt="Rahmah City house photo "+(idx+1);
-    var item={btn:btn,img:img,src:"",tries:0};
-    items.push(item);
-    img.addEventListener("load",function(){item.src=img.src});
-    img.addEventListener("error",function(){
-      item.tries++;
-      if(item.tries<EXTS.length){img.src=GALLERY_FOLDER+name+EXTS[item.tries]}
-      else{btn.remove();item.src=""}   // file not found: hide this tile
-    });
-    img.src=GALLERY_FOLDER+name+EXTS[0];
-    btn.appendChild(img);
-    btn.addEventListener("click",function(){open(item)});
-    grid.appendChild(btn);
-  });
-
-  /* Video */
-  if(VIDEO){
-    var v=document.getElementById("galVid"),box=document.getElementById("galVideo");
-    v.addEventListener("loadedmetadata",function(){box.hidden=false});
-    v.src=VIDEO;
-  }
-
-  /* Viewer */
   var lb=document.getElementById("lb"),lbImg=document.getElementById("lbImg"),lbC=document.getElementById("lbC");
-  function list(){return items.filter(function(i){return i.src})}
+  var list=[],cur=0;
   function render(){
-    var l=list();if(!l.length)return;
-    cur=(cur+l.length)%l.length;
-    lbImg.src=l[cur].src;lbImg.alt=l[cur].img.alt;
-    lbC.textContent=(cur+1)+" / "+l.length;
+    if(!list.length)return;
+    cur=(cur+list.length)%list.length;
+    lbImg.src=list[cur].src;lbImg.alt=list[cur].alt;
+    lbC.textContent=list.length>1?(cur+1)+" / "+list.length:"";
+    var many=list.length>1;
+    document.getElementById("lbPrev").style.display=many?"":"none";
+    document.getElementById("lbNext").style.display=many?"":"none";
   }
-  function open(item){
-    cur=list().indexOf(item);if(cur<0)return;
-    lb.hidden=false;document.body.style.overflow="hidden";render();
+  openView=function(l,i){
+    if(!l.length||i<0)return;
+    list=l;cur=i;lb.hidden=false;document.body.style.overflow="hidden";render();
     document.getElementById("lbX").focus();
-  }
+  };
   function close(){lb.hidden=true;document.body.style.overflow="";lbImg.removeAttribute("src")}
   document.getElementById("lbX").addEventListener("click",close);
   document.getElementById("lbPrev").addEventListener("click",function(){cur--;render()});
@@ -129,7 +90,6 @@ var VIDEO="images/video.mp4";
     else if(e.key==="ArrowLeft"){cur--;render()}
     else if(e.key==="ArrowRight"){cur++;render()}
   });
-  /* Swipe on phones */
   var sx=null;
   lb.addEventListener("touchstart",function(e){sx=e.touches[0].clientX},{passive:true});
   lb.addEventListener("touchend",function(e){
@@ -137,4 +97,73 @@ var VIDEO="images/video.mp4";
     var dx=e.changedTouches[0].clientX-sx;sx=null;
     if(Math.abs(dx)>50){cur+=dx<0?1:-1;render()}
   });
+})();
+
+/* 3) Documents */
+(function(){
+  var grid=document.getElementById("docGrid");
+  var items=[];
+  DOCS.forEach(function(x){
+    var c=document.createElement("div");
+    var b=document.createElement("div"),h=document.createElement("h3"),p=document.createElement("p");
+    h.textContent=x.title;p.textContent=x.desc;b.appendChild(h);b.appendChild(p);
+    if(x.image){
+      c.className="card docimg";
+      var btn=document.createElement("button");btn.type="button";btn.className="doc-pic";
+      btn.setAttribute("aria-label","View "+x.title);
+      var img=document.createElement("img");img.loading="lazy";img.alt=x.title;
+      var item={src:"",alt:x.title};items.push(item);
+      loadImg(img,GALLERY_FOLDER+x.image,item,function(){c.remove()});
+      btn.appendChild(img);
+      btn.addEventListener("click",function(){
+        var l=items.filter(function(i){return i.src});
+        openView(l,l.indexOf(item));
+      });
+      b.className="doc-text";
+      c.appendChild(btn);c.appendChild(b);
+    }else{
+      c.className="card doc";
+      var ic=document.createElement("div");ic.className="ic";ic.textContent="PDF";
+      if(x.file){
+        var a=document.createElement("a");a.href=x.file;a.target="_blank";a.rel="noopener";a.textContent="View document";b.appendChild(a);
+      }
+      c.appendChild(ic);c.appendChild(b);
+    }
+    grid.appendChild(c);
+  });
+})();
+
+/* 4) Contact: WhatsApp and email */
+(function(){
+  function msg(){return "Hello Rahmah City Real Estate, my name is "+document.getElementById("n").value+" ("+document.getElementById("p").value+"). "+document.getElementById("m").value}
+  document.getElementById("waSide").href="https://wa.me/"+PHONE;
+  document.getElementById("wa").addEventListener("click",function(){window.open("https://wa.me/"+PHONE+"?text="+encodeURIComponent(msg()),"_blank")});
+  document.getElementById("em").addEventListener("click",function(){window.open("mailto:"+EMAIL+"?subject="+encodeURIComponent("Enquiry")+"&body="+encodeURIComponent(msg()))});
+  document.getElementById("yr").textContent=new Date().getFullYear();
+})();
+
+/* 5) Gallery */
+(function(){
+  var grid=document.getElementById("galGrid");
+  var items=[];
+  GALLERY.forEach(function(name,idx){
+    var btn=document.createElement("button");
+    btn.className="gal-item";btn.type="button";
+    btn.setAttribute("aria-label","Open photo "+(idx+1));
+    var img=document.createElement("img");
+    img.loading="lazy";img.alt="Rahmah City house photo "+(idx+1);
+    var item={src:"",alt:img.alt};items.push(item);
+    loadImg(img,GALLERY_FOLDER+name,item,function(){btn.remove()});
+    btn.appendChild(img);
+    btn.addEventListener("click",function(){
+      var l=items.filter(function(i){return i.src});
+      openView(l,l.indexOf(item));
+    });
+    grid.appendChild(btn);
+  });
+  if(VIDEO){
+    var v=document.getElementById("galVid"),box=document.getElementById("galVideo");
+    v.addEventListener("loadedmetadata",function(){box.hidden=false});
+    v.src=VIDEO;
+  }
 })();
